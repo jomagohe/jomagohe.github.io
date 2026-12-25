@@ -19,7 +19,7 @@
 # 2026-12-10 | noticia | Presentación en Lleida | https://enlace-opcional.com | Texto corto de la noticia.
 
 # --- BasketPasion (pega el enlace real de cada artículo en la tercera barra) ---
-2026-12-25 | basketpasion | Prohibido mirar atrás | |
+2026-12-25 | basketpasion | Prohibido mirar atrás |https://basketpasion.com/prohibido-mirar-atras/ |
 2026-12-21 | basketpasion | Cinco nombres para una jornada al límite | |
 2026-12-20 | basketpasion | Cada balón, una batalla. | |
 
