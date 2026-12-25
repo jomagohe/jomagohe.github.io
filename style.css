@@ -12,9 +12,9 @@ a:hover{color:var(--tinta)}
 
 /* Menú */
 .top{position:sticky;top:0;z-index:10;background:rgba(250,247,242,.96);border-bottom:1px solid var(--linea)}
-.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;padding-top:12px;padding-bottom:12px}
+.top .wrap{max-width:1160px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;padding-top:12px;padding-bottom:12px}
 .marca{font-family:'Playfair Display',Georgia,serif;font-size:20px;color:var(--tinta);text-decoration:none}
-.top nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;letter-spacing:.03em;text-transform:uppercase}
 .top nav a{color:var(--texto);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
 .top nav a:hover{color:var(--acento);border-bottom-color:var(--ocre)}
 .top nav a.idioma{color:var(--acento);font-weight:700}
@@ -22,9 +22,9 @@ a:hover{color:var(--tinta)}
 /* Cabecera */
 .hero{text-align:center;padding:110px 24px 100px;
   background:linear-gradient(rgba(250,247,242,.86),rgba(250,247,242,.86)),url(cabecera.jpg) center/cover no-repeat,var(--papel)}
-.kicker{font-size:14px;letter-spacing:.28em;text-transform:uppercase;color:var(--acento);margin:0 0 18px}
-.hero h1{font-size:clamp(38px,7vw,68px)}
-.hero .lema{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clamp(19px,3vw,24px);color:var(--suave);margin:22px auto 0;max-width:620px}
+.kicker{font-size:14px;letter-spacing:.28em;text-transform:uppercase;color:var(--acento);margin:18px 0 0}
+.hero h1{font-size:clamp(30px,6vw,58px);text-transform:uppercase;letter-spacing:.08em}
+.hero .lema{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clamp(19px,3vw,24px);color:var(--suave);margin:20px auto 0;max-width:620px}
 .hero hr{width:60px;border:0;border-top:1px solid var(--ocre);margin:30px auto 0}
 
 /* Secciones */
@@ -84,12 +84,23 @@ h3.sub{font-size:22px;margin:60px 0 26px;color:var(--suave)}
 .dos h3{font-size:24px;margin-bottom:10px}
 
 /* Pie */
-footer{background:var(--tinta);color:#E9E3D6;padding:54px 0 36px;font-size:16px}
-footer a{color:#E9E3D6}
-footer a:hover{color:var(--ocre)}
-footer .redes{display:flex;flex-wrap:wrap;gap:6px 22px;margin:18px 0 26px;padding:0;list-style:none}
-footer .nombre{font-family:'Playfair Display',Georgia,serif;font-size:24px;color:#fff;margin:0}
-footer small{color:#B9B2A3}
+footer{background:var(--tinta);color:#E9E3D6;padding:60px 0 40px;font-size:15px}
+footer a{color:#E9E3D6;text-decoration:none}
+footer .pie{text-align:center}
+footer .nombre{font-family:'Playfair Display',Georgia,serif;font-size:26px;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin:0}
+footer .gen{font-size:13px;letter-spacing:.28em;color:var(--ocre);margin:8px 0 0}
+footer .iconos{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;list-style:none;margin:28px 0 30px;padding:0}
+footer .iconos a{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid rgba(233,227,214,.4);border-radius:50%;font-size:18px;transition:.2s}
+footer .iconos a:hover{background:var(--ocre);border-color:var(--ocre);color:var(--tinta)}
+footer .copy{color:#B9B2A3;margin:0 0 8px}
+footer .legal{margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px}
+footer .legal a{color:#B9B2A3;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+footer .legal a:hover{color:var(--ocre)}
+
+/* Páginas legales */
+.texto{max-width:760px}
+.texto h3{font-size:22px;margin:34px 0 8px}
+.texto p{margin:0 0 14px}
 
 @media (max-width:760px){
   body{font-size:17px}
@@ -103,3 +114,13 @@ footer small{color:#B9B2A3}
   .cover{font-size:16px;padding:12px}
   .libro h3{font-size:18px}
 }
+
+/* Versos */
+.verso{border-top:1px solid var(--linea);padding:22px 0}
+.verso small{color:var(--suave);font-size:14px;letter-spacing:.04em}
+.verso h3{font-size:24px;margin:2px 0 10px}
+.verso h3 a{color:var(--tinta);text-decoration:none}
+.verso h3 a:hover{color:var(--acento)}
+.verso .poema{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:19px;line-height:1.8;color:var(--texto);margin:0}
+.entrada .tit.sinlink{cursor:default}
+.entrada .tit.sinlink:hover{color:var(--tinta)}
