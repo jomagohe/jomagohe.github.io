@@ -165,3 +165,4 @@ footer .legal a:hover{color:var(--ocre)}
   .noti p{display:none}
 }
 button.btn{font-family:inherit;font-size:15px;line-height:1.7;cursor:pointer}
+.marca img{display:block;height:44px;width:auto}
