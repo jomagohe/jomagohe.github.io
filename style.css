@@ -124,3 +124,44 @@ footer .legal a:hover{color:var(--ocre)}
 .verso .poema{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:19px;line-height:1.8;color:var(--texto);margin:0}
 .entrada .tit.sinlink{cursor:default}
 .entrada .tit.sinlink:hover{color:var(--tinta)}
+
+/* Noticias con miniatura */
+.noti{display:grid;grid-template-columns:170px 1fr;gap:22px;padding:20px 0;border-top:1px solid var(--linea);align-items:start}
+.noti .mini{display:block;aspect-ratio:4/3;background:#E7E0D3;overflow:hidden}
+.noti .mini.vacia{display:flex;align-items:center;justify-content:center}
+.noti .mini img{width:100%;height:100%;object-fit:cover;display:block}
+.noti small{display:block;color:var(--suave);font-size:14px;letter-spacing:.03em}
+.noti .tit{display:block;font-family:'Playfair Display',Georgia,serif;font-size:24px;line-height:1.25;color:var(--tinta);text-decoration:none;margin:4px 0 6px}
+.noti .tit:hover{color:var(--acento)}
+.noti p{margin:0;font-size:16px;line-height:1.55}
+.etq{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--acento);border:1px solid var(--acento);padding:0 8px;margin-right:10px;line-height:20px;vertical-align:middle}
+.entrada small,.verso small{display:block}
+.entrada .tit{font-family:'Playfair Display',Georgia,serif}
+
+/* Filtros */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 8px}
+.chips2{margin-top:0}
+.chip{font:inherit;font-size:14px;letter-spacing:.06em;text-transform:uppercase;background:transparent;color:var(--texto);border:1px solid var(--linea);padding:7px 16px;cursor:pointer}
+.chip:hover{border-color:var(--acento);color:var(--acento)}
+.chip.activo{background:var(--acento);border-color:var(--acento);color:#fff}
+.chips2 .chip{font-size:13px;padding:4px 12px}
+
+/* Página de una noticia */
+.noticia-pg h1{font-size:clamp(30px,5vw,44px);margin:6px 0 24px}
+.noticia-pg figure{margin:0 0 28px}
+.noticia-pg figure img{width:100%;height:auto;display:block}
+.noticia-pg .fecha-cat{color:var(--suave);font-size:15px}
+.compartir{margin-top:44px;padding-top:26px;border-top:1px solid var(--linea)}
+.compartir h3{font-size:20px;margin-bottom:14px}
+.compartir ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0 0 20px;padding:0}
+.compartir .ic{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid var(--linea);border-radius:50%;background:transparent;color:var(--tinta);font-size:18px;cursor:pointer;text-decoration:none;padding:0;font-family:inherit}
+.compartir .ic:hover{background:var(--acento);border-color:var(--acento);color:#fff}
+.compartir .ig{background:var(--papel2);padding:16px 18px;font-size:16px}
+.compartir .ig p{margin:0 0 8px}
+
+@media (max-width:760px){
+  .noti{grid-template-columns:110px 1fr;gap:14px}
+  .noti .tit{font-size:19px}
+  .noti p{display:none}
+}
+button.btn{font-family:inherit;font-size:15px;line-height:1.7;cursor:pointer}
