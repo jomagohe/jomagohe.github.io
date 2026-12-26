@@ -201,29 +201,44 @@ def tarjeta_html(it, L, con_etq):
     tit = ('<a class="tit" href="%s" target="_blank" rel="noopener">%s</a>' % (e(it["url"]), e(it["titulo"]))) if it["url"] else '<span class="tit sinlink">%s</span>' % e(it["titulo"])
     return '<div class="entrada"><small>%s%s</small>%s%s</div>' % (etq, e(fl), tit, ("<p>%s</p>" % e(resumen_txt(it["texto"]))) if it["texto"] else "")
 
+
+def carta_html(it, L):
+    fl = fecha_larga(it["f"], L)
+    iso = "%04d-%02d-%02d" % it["f"] if it["f"] else ""
+    s = (((iso + "-") if iso else "") + slug(it["titulo"])).strip("-")
+    mini = "img-web/%s-mini.jpg" % s
+    tiene = os.path.isfile(mini)
+    return ('<article class="ncard"><a class="nimg%s" href="noticias/%s.html">%s</a><div class="ncuerpo"><small><span class="etq">%s</span>%s</small>'
+            '<a class="tit" href="noticias/%s.html">%s</a></div></article>') % (
+            "" if tiene else " vacia", s, ('<img src="%s" alt="" loading="lazy">' % mini) if tiene else "",
+            e(it["cat"] or ("Notícies" if L == "ca" else "Noticias")), e(fl), s, e(it["titulo"]))
+
 def prerender(base):
     items = sorted(leer_contenido(), key=lambda i: -(datetime.date(*i["f"]).toordinal() if i["f"] else 0))
-    for fich, L in (("index.html", "es"), ("ca.html", "ca"), ("noticias.html", "es"), ("noticies.html", "ca")):
+    for fich, L in (("index.html", "es"), ("ca.html", "ca"), ("noticias.html", "es"), ("noticies.html", "ca"), ("premios.html", "es"), ("premis.html", "ca")):
         if not os.path.isfile(fich): continue
         h = open(fich, encoding="utf-8").read()
-        def relleno(div_id, filtro, maximo, con_etq):
+        def relleno(div_id, filtro, maximo, con_etq, carta=False):
             nonlocal h
             sel = [i for i in items if filtro(i)]
             if maximo: sel = sel[:maximo]
             if not sel: return
-            cuerpo = "".join(tarjeta_html(i, L, con_etq) for i in sel)
+            cuerpo = "".join((carta_html(i, L) if carta else tarjeta_html(i, L, con_etq)) for i in sel)
             h = re.sub(r'(<div id="%s"[^>]*>).*?(</div>)' % div_id, lambda m: m.group(1) + cuerpo + m.group(2), h, count=1, flags=re.S)
         if fich in ("index.html", "ca.html"):
-            relleno("entradas", lambda i: i["tipo"] == "noticia", 3, False)
+            relleno("entradas", lambda i: i["tipo"] == "noticia", 10, False, True)
             relleno("bp", lambda i: i["tipo"] == "basketpasion", 3, False)
             relleno("gc", lambda i: i["tipo"] == "granadacosta", 3, False)
-        else:
+        elif fich in ("noticias.html", "noticies.html"):
+            relleno("destacadas", lambda i: i["tipo"] == "noticia" and os.path.isfile("img-web/%s-mini.jpg" % ((("%04d-%02d-%02d-" % i["f"]) if i["f"] else "") + slug(i["titulo"])).strip("-")), 10, False, True)
             relleno("hub", lambda i: True, None, True)
+        else:
+            relleno("np", lambda i: i["tipo"] == "noticia" and re.search("premi", i["cat"] or "", re.I), 10, False, True)
         h = h.replace("https://jomagohe.github.io", base)
         open(fich, "w", encoding="utf-8").write(h)
     # el resto de páginas: solo la dirección del sitio
     for fich in os.listdir("."):
-        if fich.endswith(".html") and fich not in ("index.html","ca.html","noticias.html","noticies.html"):
+        if fich.endswith(".html") and fich not in ("index.html","ca.html","noticias.html","noticies.html","premios.html","premis.html"):
             h = open(fich, encoding="utf-8").read()
             if "https://jomagohe.github.io" in h and base != "https://jomagohe.github.io":
                 open(fich, "w", encoding="utf-8").write(h.replace("https://jomagohe.github.io", base))

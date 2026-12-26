@@ -19,9 +19,9 @@
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="marca" href="ca.html"><img src="/logo-jmgh-ca.svg" alt="José Manuel Gómez Hernández"></a><nav><a href="ca.html#sobre-mi">Sobre mi</a><a href="ca.html#libros">Llibres</a><a href="ca.html#premios">Premis</a><a href="noticies.html">Notícies</a><a class="idioma" href="noticias.html" lang="es" hreflang="es">Castellano</a></nav></div></header>
-<main><section><div class="wrap"><p><a href="ca.html">← Tornar a l&#x27;inici</a></p><h2>Notícies i articles</h2><p style="color:var(--suave)">Tot el que vaig publicant, del més recent al més antic. Fes servir els filtres per veure cada secció.</p><div id="chips" class="chips"></div><div id="chips2" class="chips chips2"></div><div id="hub" data-vacio="Aviat, nous articles.">Carregant…</div></div></section></main>
+<main><section><div class="wrap"><p><a href="ca.html">← Tornar a l&#x27;inici</a></p><h2>Notícies i articles</h2><p style="color:var(--suave)">Tot el que vaig publicant, del més recent al més antic. Fes servir els filtres per veure cada secció.</p><div class="bloque-car"><h3 class="sub">Destacades</h3><div class="car"><button class="car-b prev" type="button" aria-label="Anterior">&#8249;</button><button class="car-b next" type="button" aria-label="Siguiente">&#8250;</button><div id="destacadas" class="carrusel ncar" data-vacio=""></div></div></div><div id="chips" class="chips"></div><div id="chips2" class="chips chips2"></div><div id="hub" data-vacio="Aviat, nous articles.">Carregant…</div></div></section></main>
 <script src="contenido.js"></script>
-<script>JMGH.hub("hub","chips","chips2");</script>
+<script>JMGH.carrusel("destacadas","imagen",10);JMGH.hub("hub","chips","chips2");</script>
 <footer><div class="wrap pie">
 <p class="nombre">José Manuel Gómez Hernández</p>
 <p class="gen">POESIA · RELAT</p>

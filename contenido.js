@@ -131,5 +131,29 @@
       dibujar();
     }).catch(function () { vacio(c); });
   }
-  window.JMGH = { lista: lista, noticias: function (id, max) { lista(id, 'noticia', max); }, hub: hub };
+
+  function tCarta(it) {
+    var d = el('article', 'ncard');
+    var m = el('a', 'nimg'); m.href = it.pagina;
+    if (it.mini) { var im = document.createElement('img'); im.src = it.mini; im.alt = ''; im.loading = 'lazy'; im.onerror = function () { m.classList.add('vacia'); im.remove(); }; m.appendChild(im); } else { m.classList.add('vacia'); }
+    d.appendChild(m);
+    var c = el('div', 'ncuerpo'), sm = el('small');
+    sm.appendChild(etiqueta(it.cat || TXT.noticia)); sm.appendChild(document.createTextNode(fechaTxt(it)));
+    c.appendChild(sm); c.appendChild(enlace(it.pagina, 'tit', it.titulo));
+    d.appendChild(c); return d;
+  }
+  function carrusel(id, filtro, max) {
+    var c = document.getElementById(id); if (!c) return;
+    leer().then(function (todo) {
+      var its = todo.filter(function (i) {
+        if (i.tipo !== 'noticia') return false;
+        if (filtro === 'imagen') return !!i.mini;
+        if (filtro === 'premios') return /premi/i.test(i.cat || '');
+        return true;
+      }).slice(0, max);
+      if (!its.length) { var b = c.closest('.bloque-car'); if (b) b.style.display = 'none'; else vacio(c); return; }
+      c.textContent = ''; its.forEach(function (i) { c.appendChild(tCarta(i)); });
+    }).catch(function () { vacio(c); });
+  }
+  window.JMGH = { carrusel: carrusel, lista: lista, noticias: function (id, max) { lista(id, 'noticia', max); }, hub: hub };
 })();

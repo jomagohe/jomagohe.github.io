@@ -185,3 +185,17 @@ button.btn{font-family:inherit;font-size:15px;line-height:1.7;cursor:pointer}
 .revela{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .revela.visto{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.revela{opacity:1;transform:none;transition:none}}
+
+/* Carrusel de noticias con foto */
+.carrusel.ncar{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 18px;scrollbar-width:thin}
+.ncard{flex:0 0 280px;scroll-snap-align:start;background:#fff;border:1px solid var(--linea)}
+.ncard .nimg{display:block;aspect-ratio:3/2;background:var(--papel2);overflow:hidden;position:relative}
+.ncard .nimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.ncard:hover .nimg img{transform:scale(1.04)}
+.ncard .nimg.vacia::after{content:"";position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--ocre);opacity:.85}
+.ncuerpo{padding:16px 18px 20px}.ncuerpo small{display:block;color:var(--suave);font-size:13px;margin-bottom:6px}
+.ncuerpo .etq{margin-right:10px}
+.ncuerpo .tit{font-family:'Playfair Display',Georgia,serif;font-size:19px;line-height:1.3;color:var(--tinta);text-decoration:none}
+.ncuerpo .tit:hover{color:var(--acento)}
+.bloque-car{margin:0 0 30px}
+@media(max-width:700px){.ncard{flex-basis:230px}}
