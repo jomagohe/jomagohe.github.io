@@ -1,0 +1,36 @@
+# ============================================================
+#  CONTENIDO DE LA WEB
+#  Una línea por cada noticia, artículo o verso. El orden da igual:
+#  la web los ordena sola por fecha (el más reciente primero).
+#
+#  Formato:
+#    fecha | tipo | título | enlace | texto | imagen | categoría
+#
+#    fecha      año-mes-día, por ejemplo 2026-12-25
+#    tipo       noticia, basketpasion, granadacosta o verso
+#    título     el título
+#    enlace     opcional. En artículos es el enlace al artículo original.
+#               En noticias, un enlace externo ("Leer más").
+#    texto      opcional. Noticias: separa los párrafos con //
+#               Versos: separa cada verso con una barra /
+#    imagen     opcional, solo noticias: nombre del archivo de la foto
+#               que has subido (por ejemplo premio-viola.jpg)
+#    categoría  opcional, solo noticias: Premios, Presentaciones,
+#               Publicaciones... (sirve para agruparlas con filtros)
+#
+#  No uses el símbolo | dentro de los títulos ni de los textos.
+#  Las líneas que empiezan por # son comentarios y no se muestran.
+# ============================================================
+
+# --- Ejemplos (quita la # del principio para activarlos) ---
+# 2026-12-10 | noticia | Premi Viola en los Jocs Florals | https://enlace-opcional.com | Primer párrafo de la noticia. // Segundo párrafo. | premi-viola.jpg | Premios
+# 2026-12-18 | verso | Título del poema | | Primer verso / Segundo verso / Tercer verso
+
+# --- BasketPasion (pega el enlace real de cada artículo en la cuarta posición) ---
+2026-12-25 | basketpasion | Prohibido mirar atrás | |
+2026-12-21 | basketpasion | Cinco nombres para una jornada al límite | |
+2026-12-20 | basketpasion | Cada balón, una batalla. | |
+
+# --- Granada Costa ---
+2026-07-01 | granadacosta | El verano como estado del alma | |
+2026-06-01 | granadacosta | Paisajes que también son personajes | |
