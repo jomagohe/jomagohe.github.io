@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Genera una página por cada noticia de contenido.txt y las miniaturas de sus fotos.
 Se ejecuta sola en GitHub cada vez que guardas cambios (no hace falta tocarlo)."""
-import os, re, html, shutil, unicodedata
+import os, re, html, shutil, unicodedata, datetime
 from urllib.parse import quote
 
 try:
@@ -94,7 +94,7 @@ def main():
         fecha_txt = "%d de %s de %d" % (f[2], MESES[f[1]-1], f[0]) if f else ""
         parrafos = "".join("<p>%s</p>" % e(x.strip()) for x in it["texto"].split("//") if x.strip())
         titulo_pag = e(it["titulo"] + " · José Manuel Gómez Hernández")
-        meta_img = ""
+        meta_img = '<meta property="og:image" content="%s/og-defecto.png"><meta name="twitter:image" content="%s/og-defecto.png">' % (base, base)
         if og:
             meta_img = ('<meta property="og:image" content="%s/%s"><meta name="twitter:image" content="%s/%s">' % (base, og, base, og))
         figura = ('<figure><img src="/%s" alt="%s"></figure>' % (og, e(it["titulo"]))) if og else ""
@@ -117,6 +117,7 @@ def main():
 <meta property="og:url" content="%(enlace)s">
 <meta property="og:site_name" content="José Manuel Gómez Hernández">
 <meta name="twitter:card" content="%(card)s">
+<link rel="canonical" href="%(enlace)s">
 %(meta_img)s
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
@@ -158,11 +159,74 @@ document.querySelectorAll('[data-copiar]').forEach(function(b){b.addEventListene
 if(navigator.share){var n=document.getElementById('nativo');n.hidden=false;n.firstChild.addEventListener('click',function(){navigator.share({title:document.title,url:'%(enlace)s'}).catch(function(){})})}
 </script>
 </body></html>
-""" % dict(titulo_pag=titulo_pag, desc=e(desc), tit=e(it["titulo"]), enlace=e(enlace), card="summary_large_image" if og else "summary",
+""" % dict(titulo_pag=titulo_pag, desc=e(desc), tit=e(it["titulo"]), enlace=e(enlace), card="summary_large_image",
            meta_img=meta_img, cab=cab, pie=pie, cat=cat, fecha=e(fecha_txt), figura=figura, parrafos=parrafos, leer_mas=leer_mas,
            u=u, tq=tq, descarga=descarga, texto_redes=e(texto_redes))
         with open("noticias/%s.html" % s, "w", encoding="utf-8") as fh: fh.write(pagina)
         n += 1
     print("Noticias generadas:", n)
 
+# ---------- Listados escritos directamente en el HTML (se ven sin JavaScript y los lee Google) ----------
+MES = {"es": MESES, "ca": ["gener","febrer","març","abril","maig","juny","juliol","agost","setembre","octubre","novembre","desembre"]}
+def fecha_larga(f, L):
+    if not f: return ""
+    m = MES[L][f[1]-1]
+    if L == "ca":
+        return "%d %s%s de %d" % (f[2], "d'" if m[0] in "aeiou" else "de ", m, f[0])
+    return "%d de %s de %d" % (f[2], m, f[0])
+
+def resumen_txt(t):
+    r = re.sub(r"\s*//\s*", " ", t).strip()
+    return (r[:170] + "…") if len(r) > 170 else r
+
+def tarjeta_html(it, L, con_etq):
+    fl = fecha_larga(it["f"], L)
+    P = {"es": dict(noticia="Noticias", basketpasion="BasketPasion", granadacosta="Granada Costa", verso="Versos"),
+         "ca": dict(noticia="Notícies", basketpasion="BasketPasion", granadacosta="Granada Costa", verso="Versos")}[L]
+    if it["tipo"] == "noticia":
+        iso = "%04d-%02d-%02d" % it["f"] if it["f"] else ""
+        s = (((iso + "-") if iso else "") + slug(it["titulo"])).strip("-")
+        mini = "img-web/%s-mini.jpg" % s
+        im = ('<img src="%s" alt="" loading="lazy">' % mini) if os.path.isfile(mini) else ""
+        vac = "" if im else " vacia"
+        return ('<div class="noti"><a class="mini%s" href="noticias/%s.html">%s</a><div class="cuerpo"><small><span class="etq">%s</span>%s</small>'
+                '<a class="tit" href="noticias/%s.html">%s</a>%s</div></div>') % (
+                vac, s, im, e(it["cat"] or P["noticia"]), e(fl), s, e(it["titulo"]),
+                ("<p>%s</p>" % e(resumen_txt(it["texto"]))) if it["texto"] else "")
+    etq = ('<span class="etq">%s</span>' % e(P.get(it["tipo"], it["tipo"]))) if con_etq else ""
+    if it["tipo"] == "verso":
+        tit = ('<a href="%s" target="_blank" rel="noopener">%s</a>' % (e(it["url"]), e(it["titulo"]))) if it["url"] else e(it["titulo"])
+        versos = "<br>".join(e(v.strip()) for v in it["texto"].split("/"))
+        return '<div class="verso"><small>%s%s</small><h3>%s</h3><p class="poema">%s</p></div>' % (etq, e(fl), tit, versos)
+    tit = ('<a class="tit" href="%s" target="_blank" rel="noopener">%s</a>' % (e(it["url"]), e(it["titulo"]))) if it["url"] else '<span class="tit sinlink">%s</span>' % e(it["titulo"])
+    return '<div class="entrada"><small>%s%s</small>%s%s</div>' % (etq, e(fl), tit, ("<p>%s</p>" % e(resumen_txt(it["texto"]))) if it["texto"] else "")
+
+def prerender(base):
+    items = sorted(leer_contenido(), key=lambda i: -(datetime.date(*i["f"]).toordinal() if i["f"] else 0))
+    for fich, L in (("index.html", "es"), ("ca.html", "ca"), ("noticias.html", "es"), ("noticies.html", "ca")):
+        if not os.path.isfile(fich): continue
+        h = open(fich, encoding="utf-8").read()
+        def relleno(div_id, filtro, maximo, con_etq):
+            nonlocal h
+            sel = [i for i in items if filtro(i)]
+            if maximo: sel = sel[:maximo]
+            if not sel: return
+            cuerpo = "".join(tarjeta_html(i, L, con_etq) for i in sel)
+            h = re.sub(r'(<div id="%s"[^>]*>).*?(</div>)' % div_id, lambda m: m.group(1) + cuerpo + m.group(2), h, count=1, flags=re.S)
+        if fich in ("index.html", "ca.html"):
+            relleno("entradas", lambda i: i["tipo"] == "noticia", 3, False)
+            relleno("bp", lambda i: i["tipo"] == "basketpasion", 3, False)
+            relleno("gc", lambda i: i["tipo"] == "granadacosta", 3, False)
+        else:
+            relleno("hub", lambda i: True, None, True)
+        h = h.replace("https://jomagohe.github.io", base)
+        open(fich, "w", encoding="utf-8").write(h)
+    # el resto de páginas: solo la dirección del sitio
+    for fich in os.listdir("."):
+        if fich.endswith(".html") and fich not in ("index.html","ca.html","noticias.html","noticies.html"):
+            h = open(fich, encoding="utf-8").read()
+            if "https://jomagohe.github.io" in h and base != "https://jomagohe.github.io":
+                open(fich, "w", encoding="utf-8").write(h.replace("https://jomagohe.github.io", base))
+
 main()
+prerender(leer_url())

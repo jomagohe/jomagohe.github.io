@@ -94,7 +94,7 @@
     if (!its.length) { c.textContent = c.getAttribute('data-vacio') || ''; return; }
     its.forEach(function (i) { c.appendChild(tarjeta(i, conEtq)); });
   }
-  function vacio(c) { c.textContent = c.getAttribute('data-vacio') || ''; }
+  function vacio(c) { if (!c.children.length) c.textContent = c.getAttribute('data-vacio') || ''; }
 
   function lista(id, tipo, max) {
     var c = document.getElementById(id); if (!c) return;

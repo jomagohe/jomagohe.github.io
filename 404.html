@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>José Manuel Gómez Hernández</title>
+
+<meta property="og:title" content="José Manuel Gómez Hernández · Escritor y poeta">
+<meta property="og:description" content="Web de José Manuel Gómez Hernández, escritor, poeta y redactor deportivo: libros, premios y actualidad literaria.">
+<meta property="og:type" content="website">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jomagohe.github.io/og-defecto.png"><meta name="twitter:image" content="https://jomagohe.github.io/og-defecto.png">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon-512.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="marca" href="/index.html"><img src="/logo-jmgh.svg" alt="José Manuel Gómez Hernández"></a><nav><a href="/index.html#sobre-mi">Sobre mí</a><a href="/index.html#libros">Libros</a><a href="/index.html#premios">Premios</a><a href="/noticias.html">Noticias</a><a class="idioma" href="/ca.html" lang="ca" hreflang="ca">Català</a></nav></div></header>
+<main><section><div class="wrap texto noticia-pg"><div id="art"><p>Cargando…</p></div></div></section></main>
+<footer><div class="wrap pie">
+<p class="nombre">José Manuel Gómez Hernández</p>
+<p class="gen">POESÍA · RELATO</p>
+<ul class="iconos"><li><a href="https://www.instagram.com/jomagohe/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li><li><a href="https://www.facebook.com/josemanuel.gomezhernandez" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li><li><a href="https://twitter.com/Jomagohe" target="_blank" rel="noopener" aria-label="X" title="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li><li><a href="https://www.linkedin.com/in/jos%C3%A9-manuel-g%C3%B3mez-hern%C3%A1ndez-13806945/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li><li><a href="https://josemanuelgomezlleida.blogspot.com/" target="_blank" rel="noopener" aria-label="Blog" title="Blog"><i class="fa-brands fa-blogger-b" aria-hidden="true"></i></a></li><li><a href="mailto:info@jmgh.es" aria-label="Email" title="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></li></ul>
+<p class="copy">© 2026 José Manuel Gómez Hernández · Escritor y poeta</p>
+<p class="legal"><a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Política de privacidad</a><a href="/cookies.html">Política de cookies</a></p>
+</div></footer>
+<script>
+(function(){
+var m=/\/noticias\/([^\/]+)\.html$/.exec(location.pathname);var cont=document.getElementById('art');
+function slug(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
+function nf(){cont.innerHTML='<h1>Página no encontrada</h1><p>La dirección no existe o ha cambiado.</p><p><a class="btn" href="/noticias.html">Ver todas las noticias</a></p>'}
+if(!m){nf();return}
+fetch('/contenido.txt?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(txt){
+ var hall=null;
+ txt.split(/\r?\n/).forEach(function(l){l=l.trim();if(!l||l[0]==='#')return;var p=l.split('|').map(function(x){return x.trim()});
+  if(p.length<3||p[1].toLowerCase()!=='noticia')return;var f=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(p[0]);
+  var s=((f?f[1]+'-'+('0'+f[2]).slice(-2)+'-'+('0'+f[3]).slice(-2)+'-':'')+slug(p[2])).replace(/-+$/,'');
+  if(s===m[1])hall={f:f,t:p[2],u:/^https?:\/\//i.test(p[3]||'')?p[3]:'',x:p[4]||'',i:p[5]||'',c:p[6]||'Noticias'}});
+ if(!hall){nf();return}
+ document.title=hall.t+' · José Manuel Gómez Hernández';
+ var meses=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+ var fecha=hall.f?(+hall.f[3])+' de '+meses[hall.f[2]-1]+' de '+hall.f[1]:'';
+ var e=function(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML};
+ var url=location.href,tq=encodeURIComponent(hall.t),u=encodeURIComponent(url);
+ var h='<p><a href="/noticias.html">← Noticias</a></p><p class="fecha-cat"><span class="etq">'+e(hall.c)+'</span> '+e(fecha)+'</p><h1>'+e(hall.t)+'</h1>';
+ if(hall.i)h+='<figure><img src="/'+e(hall.i)+'" alt="'+e(hall.t)+'" onerror="this.parentNode.remove()"></figure>';
+ hall.x.split('//').forEach(function(q){if(q.trim())h+='<p>'+e(q.trim())+'</p>'});
+ if(hall.u)h+='<p><a class="btn out" href="'+e(hall.u)+'" target="_blank" rel="noopener">Leer más</a></p>';
+ h+='<div class="compartir"><h3>Compartir</h3><ul>'
+ +'<li><a class="ic" href="https://www.facebook.com/sharer/sharer.php?u='+u+'" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>'
+ +'<li><a class="ic" href="https://twitter.com/intent/tweet?url='+u+'&text='+tq+'" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a></li>'
+ +'<li><a class="ic" href="https://www.linkedin.com/sharing/share-offsite/?url='+u+'" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>'
+ +'<li><a class="ic" href="https://wa.me/?text='+tq+'%20'+u+'" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></li>'
+ +'<li><a class="ic" href="https://t.me/share/url?url='+u+'&text='+tq+'" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a></li></ul></div>';
+ cont.innerHTML=h;
+}).catch(nf);
+})();
+</script>
+</body></html>
