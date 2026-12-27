@@ -75,6 +75,13 @@ def main():
     if os.path.isdir("noticias"): shutil.rmtree("noticias")
     os.makedirs("noticias", exist_ok=True)
     usados, n = set(), 0
+    if os.path.isdir("img-web") is False: os.makedirs("img-web", exist_ok=True)
+    for it in leer_contenido():
+        if it["tipo"] in ("noticia", "verso") or not it["imagen"]: continue
+        f_ = it["f"]; s_ = ((("%04d-%02d-%02d-" % f_) if f_ else "") + slug(it["titulo"])).strip("-")
+        src_ = buscar_imagen(it["imagen"])
+        if src_: hacer_imagenes(src_, s_)
+        else: print("AVISO: no encuentro la imagen", it["imagen"], "(artículo:", it["titulo"] + ")")
     for it in leer_contenido():
         if it["tipo"] != "noticia": continue
         f = it["f"]
@@ -208,10 +215,17 @@ def carta_html(it, L):
     s = (((iso + "-") if iso else "") + slug(it["titulo"])).strip("-")
     mini = "img-web/%s-mini.jpg" % s
     tiene = os.path.isfile(mini)
-    return ('<article class="ncard"><a class="nimg%s" href="noticias/%s.html">%s</a><div class="ncuerpo"><small><span class="etq">%s</span>%s</small>'
-            '<a class="tit" href="noticias/%s.html">%s</a></div></article>') % (
-            "" if tiene else " vacia", s, ('<img src="%s" alt="" loading="lazy">' % mini) if tiene else "",
-            e(it["cat"] or ("Notícies" if L == "ca" else "Noticias")), e(fl), s, e(it["titulo"]))
+    P = {"noticia": "Notícies" if L == "ca" else "Noticias", "basketpasion": "BasketPasion", "granadacosta": "Granada Costa"}
+    dest = ("noticias/%s.html" % s) if it["tipo"] == "noticia" else it["url"]
+    ext = ' target="_blank" rel="noopener"' if it["tipo"] != "noticia" else ""
+    if dest:
+        img = '<a class="nimg%s" href="%s"%s>%s</a>' % ("" if tiene else " vacia", e(dest), ext, ('<img src="%s" alt="" loading="lazy">' % mini) if tiene else "")
+        tit = '<a class="tit" href="%s"%s>%s</a>' % (e(dest), ext, e(it["titulo"]))
+    else:
+        img = '<span class="nimg%s">%s</span>' % ("" if tiene else " vacia", ('<img src="%s" alt="" loading="lazy">' % mini) if tiene else "")
+        tit = '<span class="tit">%s</span>' % e(it["titulo"])
+    return ('<article class="ncard">%s<div class="ncuerpo"><small><span class="etq">%s</span>%s</small>%s</div></article>') % (
+            img, e((it["cat"] or P["noticia"]) if it["tipo"] == "noticia" else P.get(it["tipo"], "")), e(fl), tit)
 
 def prerender(base):
     items = sorted(leer_contenido(), key=lambda i: -(datetime.date(*i["f"]).toordinal() if i["f"] else 0))
@@ -227,16 +241,21 @@ def prerender(base):
             h = re.sub(r'(<div id="%s"[^>]*>).*?(</div>)' % div_id, lambda m: m.group(1) + cuerpo + m.group(2), h, count=1, flags=re.S)
         if fich in ("index.html", "ca.html"):
             relleno("entradas", lambda i: i["tipo"] == "noticia", 10, False, True)
-            relleno("bp", lambda i: i["tipo"] == "basketpasion", 3, False)
-            relleno("gc", lambda i: i["tipo"] == "granadacosta", 3, False)
+            relleno("bp", lambda i: i["tipo"] == "basketpasion", 10, False, True)
+            relleno("gc", lambda i: i["tipo"] == "granadacosta", 10, False, True)
         elif fich in ("noticias.html", "noticies.html"):
-            relleno("destacadas", lambda i: i["tipo"] == "noticia" and os.path.isfile("img-web/%s-mini.jpg" % ((("%04d-%02d-%02d-" % i["f"]) if i["f"] else "") + slug(i["titulo"])).strip("-")), 10, False, True)
+            relleno("destacadas", lambda i: i["tipo"] != "verso" and os.path.isfile("img-web/%s-mini.jpg" % ((("%04d-%02d-%02d-" % i["f"]) if i["f"] else "") + slug(i["titulo"])).strip("-")), 10, False, True)
             relleno("hub", lambda i: True, None, True)
         else:
             relleno("np", lambda i: i["tipo"] == "noticia" and re.search("premi", i["cat"] or "", re.I), 10, False, True)
         h = h.replace("https://jomagohe.github.io", base)
         open(fich, "w", encoding="utf-8").write(h)
     # el resto de páginas: solo la dirección del sitio
+    for carp in ("libro", "llibre", "premio", "premi"):
+        if base != "https://jomagohe.github.io" and os.path.isdir(carp):
+            for fn in os.listdir(carp):
+                rut = os.path.join(carp, fn); h = open(rut, encoding="utf-8").read()
+                open(rut, "w", encoding="utf-8").write(h.replace("https://jomagohe.github.io", base))
     for fich in os.listdir("."):
         if fich.endswith(".html") and fich not in ("index.html","ca.html","noticias.html","noticies.html","premios.html","premis.html"):
             h = open(fich, encoding="utf-8").read()
