@@ -46,6 +46,10 @@ def leer_contenido():
                           cat=p[6] if len(p) > 6 else ""))
     return items
 
+def propia(it):
+    """True si el elemento tiene página propia en la web: las noticias y los artículos de Granada Costa que llevan texto."""
+    return it["tipo"] == "noticia" or (it["tipo"] == "granadacosta" and bool(it["texto"].strip()))
+
 def buscar_imagen(nombre):
     for c in (nombre, os.path.join("img", nombre), os.path.basename(nombre)):
         if c and os.path.isfile(c): return c
@@ -77,13 +81,13 @@ def main():
     usados, n = set(), 0
     if os.path.isdir("img-web") is False: os.makedirs("img-web", exist_ok=True)
     for it in leer_contenido():
-        if it["tipo"] in ("noticia", "verso") or not it["imagen"]: continue
+        if propia(it) or it["tipo"] == "verso" or not it["imagen"]: continue
         f_ = it["f"]; s_ = ((("%04d-%02d-%02d-" % f_) if f_ else "") + slug(it["titulo"])).strip("-")
         src_ = buscar_imagen(it["imagen"])
         if src_: hacer_imagenes(src_, s_)
         else: print("AVISO: no encuentro la imagen", it["imagen"], "(artículo:", it["titulo"] + ")")
     for it in leer_contenido():
-        if it["tipo"] != "noticia": continue
+        if not propia(it): continue
         f = it["f"]
         iso = "%04d-%02d-%02d" % f if f else ""
         s = ((iso + "-") if iso else "") + slug(it["titulo"])
@@ -105,11 +109,11 @@ def main():
         if og:
             meta_img = ('<meta property="og:image" content="%s/%s"><meta name="twitter:image" content="%s/%s">' % (base, og, base, og))
         figura = ('<figure><img src="/%s" alt="%s"></figure>' % (og, e(it["titulo"]))) if og else ""
-        leer_mas = ('<p><a class="btn out" href="%s" target="_blank" rel="noopener">Leer más</a></p>' % e(it["url"])) if it["url"] else ""
+        leer_mas = ('<p><a class="btn out" href="%s" target="_blank" rel="noopener">%s</a></p>' % (e(it["url"]), "Leer en Granada Costa" if it["tipo"] == "granadacosta" else "Leer más")) if it["url"] else ""
         u, tq = quote(enlace, safe=""), quote(it["titulo"], safe="")
         texto_redes = "%s\n%s" % (it["titulo"], enlace)
         descarga = ('<a class="btn out" href="/%s" download>Descargar imagen</a> ' % og) if og else ""
-        cat = e(it["cat"] or "Noticias")
+        cat = e(it["cat"] or ("Granada Costa" if it["tipo"] == "granadacosta" else "Noticias"))
         pagina = """<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -190,7 +194,7 @@ def tarjeta_html(it, L, con_etq):
     fl = fecha_larga(it["f"], L)
     P = {"es": dict(noticia="Noticias", basketpasion="BasketPasion", granadacosta="Granada Costa", verso="Versos"),
          "ca": dict(noticia="Notícies", basketpasion="BasketPasion", granadacosta="Granada Costa", verso="Versos")}[L]
-    if it["tipo"] == "noticia":
+    if propia(it):
         iso = "%04d-%02d-%02d" % it["f"] if it["f"] else ""
         s = (((iso + "-") if iso else "") + slug(it["titulo"])).strip("-")
         mini = "img-web/%s-mini.jpg" % s
@@ -198,7 +202,7 @@ def tarjeta_html(it, L, con_etq):
         vac = "" if im else " vacia"
         return ('<div class="noti"><a class="mini%s" href="noticias/%s.html">%s</a><div class="cuerpo"><small><span class="etq">%s</span>%s</small>'
                 '<a class="tit" href="noticias/%s.html">%s</a>%s</div></div>') % (
-                vac, s, im, e(it["cat"] or P["noticia"]), e(fl), s, e(it["titulo"]),
+                vac, s, im, e(it["cat"] or P.get(it["tipo"], P["noticia"]) if it["tipo"] != "noticia" else (it["cat"] or P["noticia"])), e(fl), s, e(it["titulo"]),
                 ("<p>%s</p>" % e(resumen_txt(it["texto"]))) if it["texto"] else "")
     etq = ('<span class="etq">%s</span>' % e(P.get(it["tipo"], it["tipo"]))) if con_etq else ""
     if it["tipo"] == "verso":
@@ -216,8 +220,8 @@ def carta_html(it, L):
     mini = "img-web/%s-mini.jpg" % s
     tiene = os.path.isfile(mini)
     P = {"noticia": "Notícies" if L == "ca" else "Noticias", "basketpasion": "BasketPasion", "granadacosta": "Granada Costa"}
-    dest = ("noticias/%s.html" % s) if it["tipo"] == "noticia" else it["url"]
-    ext = ' target="_blank" rel="noopener"' if it["tipo"] != "noticia" else ""
+    dest = ("noticias/%s.html" % s) if propia(it) else it["url"]
+    ext = ' target="_blank" rel="noopener"' if not propia(it) else ""
     if dest:
         img = '<a class="nimg%s" href="%s"%s>%s</a>' % ("" if tiene else " vacia", e(dest), ext, ('<img src="%s" alt="" loading="lazy">' % mini) if tiene else "")
         tit = '<a class="tit" href="%s"%s>%s</a>' % (e(dest), ext, e(it["titulo"]))
