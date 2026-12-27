@@ -255,11 +255,6 @@ def prerender(base):
         h = h.replace("https://jomagohe.github.io", base)
         open(fich, "w", encoding="utf-8").write(h)
     # el resto de páginas: solo la dirección del sitio
-    for carp in ("libro", "llibre", "premio", "premi"):
-        if base != "https://jomagohe.github.io" and os.path.isdir(carp):
-            for fn in os.listdir(carp):
-                rut = os.path.join(carp, fn); h = open(rut, encoding="utf-8").read()
-                open(rut, "w", encoding="utf-8").write(h.replace("https://jomagohe.github.io", base))
     for fich in os.listdir("."):
         if fich.endswith(".html") and fich not in ("index.html","ca.html","noticias.html","noticies.html","premios.html","premis.html"):
             h = open(fich, encoding="utf-8").read()
@@ -277,17 +272,15 @@ def aplicar_fichas():
         p = [x.strip() for x in l.split("|")]
         if len(p) < 3 or ":" not in p[0]: continue
         datos[p[0].lower()] = (p[1], p[2])
-    for carp, tipo, idx in (("libro", "libro", 0), ("llibre", "libro", 1), ("premio", "premio", 0), ("premi", "premio", 1)):
-        if not os.path.isdir(carp): continue
-        for fn in os.listdir(carp):
-            if not fn.endswith(".html"): continue
-            clave = "%s:%s" % (tipo, fn[:-5])
+    for pref, tipo, idx in (("libro-", "libro", 0), ("llibre-", "libro", 1), ("premio-", "premio", 0), ("premi-", "premio", 1)):
+        for fn in os.listdir("."):
+            if not (fn.startswith(pref) and fn.endswith(".html")): continue
+            clave = "%s:%s" % (tipo, fn[len(pref):-5])
             txt = datos.get(clave, ("", ""))[idx] or datos.get(clave, ("", ""))[1 - idx]
             if not txt: continue
-            ruta = os.path.join(carp, fn)
-            h = open(ruta, encoding="utf-8").read()
+            h = open(fn, encoding="utf-8").read()
             parrafos = "".join("<p>%s</p>" % e(q.strip()) for q in txt.split("//") if q.strip())
-            open(ruta, "w", encoding="utf-8").write(h.replace("<!--TEXTO-->", parrafos))
+            open(fn, "w", encoding="utf-8").write(h.replace("<!--TEXTO-->", parrafos))
 
 main()
 prerender(leer_url())
