@@ -54,10 +54,21 @@
   function resumen(it) { var r = it.texto.replace(/\s*\/\/\s*/g, ' ').trim(); return r.length > 170 ? r.slice(0, 170) + '…' : r; }
   function etiqueta(txt) { return el('span', 'etq', txt); }
 
+  /* Foto de la tarjeta: primero la miniatura generada; si no existe (por ejemplo si el generador no se ha ejecutado), la foto original. */
+  function ponerFoto(m, it) {
+    if (!it.mini && !it.imagen) { m.classList.add('vacia'); return; }
+    var im = document.createElement('img'), probada = false;
+    im.alt = ''; im.loading = 'lazy';
+    im.onerror = function () {
+      if (!probada && it.imagen) { probada = true; im.src = it.imagen.charAt(0) === '/' ? it.imagen : '/' + it.imagen; }
+      else { m.classList.add('vacia'); im.remove(); }
+    };
+    im.src = it.mini || it.imagen; m.appendChild(im);
+  }
   function tNoticia(it) {
     var d = el('div', 'noti');
     var m = el('a', 'mini'); m.href = it.pagina;
-    if (it.mini) { var im = document.createElement('img'); im.src = it.mini; im.alt = ''; im.loading = 'lazy'; im.onerror = function () { m.classList.add('vacia'); im.remove(); }; m.appendChild(im); } else { m.classList.add('vacia'); }
+    ponerFoto(m, it);
     d.appendChild(m);
     var c = el('div', 'cuerpo'), sm = el('small');
     sm.appendChild(etiqueta(it.cat || (it.tipo === 'noticia' ? TXT.noticia : TXT[it.tipo]))); sm.appendChild(document.createTextNode(fechaTxt(it)));
@@ -134,7 +145,7 @@
     var d = el('article', 'ncard');
     var dest = it.pagina || it.url;
     var m = el(dest ? 'a' : 'span', 'nimg'); if (dest) { m.href = dest; if (!it.pagina) { m.target = '_blank'; m.rel = 'noopener'; } }
-    if (it.mini) { var im = document.createElement('img'); im.src = it.mini; im.alt = ''; im.loading = 'lazy'; im.onerror = function () { m.classList.add('vacia'); im.remove(); }; m.appendChild(im); } else { m.classList.add('vacia'); }
+    ponerFoto(m, it);
     d.appendChild(m);
     var c = el('div', 'ncuerpo'), sm = el('small');
     sm.appendChild(etiqueta(it.tipo === 'noticia' ? (it.cat || TXT.noticia) : (TXT[it.tipo] || it.tipo))); sm.appendChild(document.createTextNode(fechaTxt(it)));
