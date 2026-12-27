@@ -21,7 +21,7 @@
 # premio:luna-en-noche-oscura-2025 |  |  
 # premio:olivo-milenario-2025 |  |  
 # premio:peso-en-los-hombros-2025 |  |  
-# premio:quan-deu-guarda-silenci-2026 |  |  
+linea-fichas-premio-viola.txt  
 # premio:rimes-a-la-vora-del-segre-2024 |  |  
 # premio:sesenta-anos-de-mirada-misericordiosa-2026 |  |  
 # premio:tiempo-fugaz-2025 |  |  
