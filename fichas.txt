@@ -1,0 +1,29 @@
+# TEXTOS DE LAS FICHAS DE LIBROS Y PREMIOS
+# Formato:  tipo:nombre | texto en castellano | texto en catalán | (nada más)
+# Los párrafos se separan con //   No uses el símbolo | dentro del texto.
+# Si solo escribes un idioma, se usa el mismo en la otra versión.
+# Para activar una línea, quita la # del principio y escribe los textos.
+#
+# libro:antologia-poetica |  |  
+# libro:huella-universal-de-cervantes |  |  
+# libro:jaume-i-i-la-mediterrania |  |  
+# libro:perdon-relatos |  |  
+# libro:poemario-v-concurso-rosa-butler-y-iv-de-sonetos-hernan-de-usero |  |  
+# libro:xv-antologia-poetica-sierra-morena-poesia |  |  
+#
+# premio:eco-de-las-leyendas-2026 |  |  
+# premio:el-eco-de-la-eternidad-2025 |  |  
+# premio:el-murmullo-2026 |  |  
+# premio:el-precio-del-silencio-2025 |  |  
+# premio:hilos-de-ensueno-2025 |  |  
+# premio:la-linea-de-sal-2025 |  |  
+# premio:la-sangre-y-el-cobre-2025 |  |  
+# premio:luna-en-noche-oscura-2025 |  |  
+# premio:olivo-milenario-2025 |  |  
+# premio:peso-en-los-hombros-2025 |  |  
+# premio:quan-deu-guarda-silenci-2026 |  |  
+# premio:rimes-a-la-vora-del-segre-2024 |  |  
+# premio:sesenta-anos-de-mirada-misericordiosa-2026 |  |  
+# premio:tiempo-fugaz-2025 |  |  
+# premio:virgen-blanca-2024 |  |  
+# premio:voces-2024 |  |  

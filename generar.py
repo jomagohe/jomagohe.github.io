@@ -262,5 +262,29 @@ def prerender(base):
             if "https://jomagohe.github.io" in h and base != "https://jomagohe.github.io":
                 open(fich, "w", encoding="utf-8").write(h.replace("https://jomagohe.github.io", base))
 
+
+# ---------- Textos de las fichas de libros y premios (fichas.txt) ----------
+def aplicar_fichas():
+    if not os.path.isfile("fichas.txt"): return
+    datos = {}
+    for l in open("fichas.txt", encoding="utf-8"):
+        l = l.strip()
+        if not l or l.startswith("#"): continue
+        p = [x.strip() for x in l.split("|")]
+        if len(p) < 3 or ":" not in p[0]: continue
+        datos[p[0].lower()] = (p[1], p[2])
+    for carp, tipo, idx in (("libro", "libro", 0), ("llibre", "libro", 1), ("premio", "premio", 0), ("premi", "premio", 1)):
+        if not os.path.isdir(carp): continue
+        for fn in os.listdir(carp):
+            if not fn.endswith(".html"): continue
+            clave = "%s:%s" % (tipo, fn[:-5])
+            txt = datos.get(clave, ("", ""))[idx] or datos.get(clave, ("", ""))[1 - idx]
+            if not txt: continue
+            ruta = os.path.join(carp, fn)
+            h = open(ruta, encoding="utf-8").read()
+            parrafos = "".join("<p>%s</p>" % e(q.strip()) for q in txt.split("//") if q.strip())
+            open(ruta, "w", encoding="utf-8").write(h.replace("<!--TEXTO-->", parrafos))
+
 main()
 prerender(leer_url())
+aplicar_fichas()
